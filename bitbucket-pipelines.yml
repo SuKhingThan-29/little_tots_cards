@@ -1,0 +1,35 @@
+image: ghcr.io/cirruslabs/flutter:3.22.3
+
+clone:
+  depth: full    # SonarCloud scanner needs the full history to assign issues properly
+
+definitions:
+  caches:
+    sonar: ~/.sonar/cache
+
+steps:
+  - step: &generate-coverage
+      name: Generate Coverage Report
+      script:
+        - flutter test --coverage
+
+  - step: &build-test-mobile-sonarcloud
+      name: Build the project, and run the SonarCloud analysis
+      caches:
+        - sonar
+      script:
+        - pipe: sonarsource/sonarcloud-scan:3.0.0
+          variables:
+            SONAR_TOKEN: $SONAR_TOKEN
+            SONAR_PROJECT_KEY: "<Project-Name-Key>"
+            SONAR_PROJECT_NAME: "<Project Name>"
+            SONAR_SCANNER_OPTS: "-Dsonar.dart.lcov.reportPaths=coverage/lcov.info"
+
+pipelines:
+  branches:
+    '{master,main,PipelieTest_Branch}':
+      - step: *build-test-mobile-sonarcloud
+
+  pull-requests:
+    '**':
+      - step: *build-test-mobile-sonarcloud

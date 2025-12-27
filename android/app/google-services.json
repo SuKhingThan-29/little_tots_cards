@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "139452487118",
+    "project_id": "flashcard-1d699",
+    "storage_bucket": "flashcard-1d699.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:139452487118:android:2e6ecbdfc4fc6f8553079f",
+        "android_client_info": {
+          "package_name": "com.imatric.flashcard"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDIcggHmDBBcf3JASIpPvGeb8iV1GBm4jw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
